@@ -5,6 +5,10 @@ format. I say "JSON-based", but it uses such a small subset that the
 distinction is largely meaningless and is mostly an implementation
 detail.
 
+All strings SHOULD be delimited with double quotation marks `"`.
+Special characters in strings MUST be properly escaped.
+Strings MUST be in [UTF-8 Encoding](https://tools.ietf.org/html/rfc3629).
+
 Terminology in this document adheres to [RFC 2119](https://tools.ietf.org/html/rfc2119).
 
 # Specification
@@ -46,11 +50,7 @@ either 4 or 5 elements long, no more or less.
 It is RECOMMENDED to omit the image value if there is none, and not to
 send an empty string or a transparent image. Empty strings are not valid
 image data URIs so may cause problems, and sending fully transparent images
-is inefficient. 
-
-All strings SHOULD be delimited with double
-quotation marks `"`. Special characters in strings MUST be properly
-escaped.
+is inefficient.
 
 # Examples
 
