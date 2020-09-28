@@ -1,6 +1,12 @@
 **Status: Draft**
 
 The client-server protocol used by Pic2Chat is a JSON-based protocol over a socket connection.
+Messages MUST adhere to [RFC 8259](https://tools.ietf.org/html/rfc8259) and other relevant JSON
+specifications.
+
+All strings SHOULD be delimited with double quotation marks `"`.
+Special characters in strings MUST be properly escaped.
+Strings MUST be in [UTF-8 Encoding](https://tools.ietf.org/html/rfc3629).
 
 Terminology in this document adheres to [RFC 2119](https://tools.ietf.org/html/rfc2119).
 
