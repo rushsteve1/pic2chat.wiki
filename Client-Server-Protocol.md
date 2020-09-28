@@ -1,0 +1,99 @@
+**Status: Draft**
+
+The client-server protocol used by Pic2Chat is a JSON-based protocol over a socket connection.
+
+Terminology in this document adheres to [RFC 2119](https://tools.ietf.org/html/rfc2119).
+
+# Specification
+
+The client and server MUST be connected via a socket connection of some variety,
+and it is RECOMMENDED that this connection be a
+[Websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
+connection adhering to [RFC-6455](https://tools.ietf.org/html/rfc6455)
+though other socket types MAY be used if desired, at the implementor's
+discretion.
+
+Each message consists of a JSON map with AT MOST one specified key
+(usually 1 character long) which is used to identify the message type.
+Thus each message type may be identified by checking the presence of
+this specific key. This is referred to as the "identifier key".
+
+The identifier key should have an associated value and MUST NOT be undefined
+nor null. This value is referred to as the "payload".
+
+Messages are not acknowledged directly, instead a heartbeat mechanism
+ensures connection health. Due to all messages being regarded as heartbeats
+this provides largely the same function.
+
+## Heartbeat
+
+**Identifier Key**: N/A
+
+**Direction**: Client -> Server with response
+
+Heartbeat messages contain no keys and no values, they are a bare JSON object `{}`.
+
+Other message formats also count as heartbeats, and implementations MUST only check
+that the message was a JSON object to determine if it was a valid heartbeat.
+As such all messages should be considered valid heartbeats.
+
+Heartbeats originate at the client, and the server must respond with a return heartbeat
+message. Since all other forms of message count as a heartbeat, the server
+MUST respond to all messages with a heartbeat message.
+
+The exact timing of heartbeat messages and the associated timeouts and user warnings
+is left up to the implementor. But the following general guidelines SHOULD be maintained:
+
+- A heartbeat should be attempted approximately every 10 seconds
+- The timeout before reporting an error should be no less than 30 seconds
+- Heartbeat responses should be made as soon as possible
+
+## Join
+
+**Identifier Key**: `j`
+
+**Direction**: Client -> Server
+
+When a user wishes to join a room the client sends the join message.
+
+The payload MUST be a JSON array containing either:
+- One string value that is a unique identifier for the user
+- Two string values, the first being a string unique identifier
+  and the second being a string that MAY be used as a display name
+  for the user.
+
+## Leave
+
+**Identifier Key**: `l`
+
+**Direction**: Client -> Server
+
+When the user wishes to leave a room the client send the leave message.
+
+The payload MUST be a single string value that is the unique identifier
+of the user that was given in the join message.
+
+What happens when a leave message is sent before the join message is
+left up to the implementer, but it is suggested that the error is either
+silent or results in the server sending an error message.
+
+## User Messages
+
+**Identifier Key**: `m`
+
+**Direction**: Client -> Server
+
+When the user sends a text or image message.
+
+Payloads sent by users MUST adhere to the
+[Pic2Chat Message Format specification](https://github.com/rushsteve1/pic2chat/wiki/Message-Format).
+
+## Errors
+
+**Identifier Key**: `e`
+
+**Direction**: Server -> Client
+
+The payload of an error message MUST be some kind of description of the
+error. Whether that be a text message or an error code is left to
+the implementor's discretion.
