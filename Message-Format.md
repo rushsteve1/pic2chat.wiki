@@ -1,3 +1,5 @@
+**Status: Draft**
+
 The message format used by Pic2Chat is a relatively simple JSON-based
 format. I say "JSON-based", but it uses such a small subset that the
 distinction is largely meaningless and is mostly an implementation
