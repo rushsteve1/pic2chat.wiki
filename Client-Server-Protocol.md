@@ -109,7 +109,7 @@ silent or results in the server sending an error message.
 When the user sends a text or image message.
 
 Payloads sent by users MUST adhere to the
-[Pic2Chat Message Format specification](https://github.com/rushsteve1/pic2chat/wiki/Message-Format).
+[Pic2Chat Message Format specification](Message-Format).
 
 ### Example
 ```json
