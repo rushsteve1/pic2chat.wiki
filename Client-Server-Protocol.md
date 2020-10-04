@@ -7,6 +7,7 @@ specifications.
 All strings SHOULD be delimited with double quotation marks `"`.
 Special characters in strings MUST be properly escaped.
 Strings MUST be in [UTF-8 Encoding](https://tools.ietf.org/html/rfc3629).
+Keys in JSON maps MUST also be in quotes and follow the above recommendation.
 
 Terminology in this document adheres to [RFC 2119](https://tools.ietf.org/html/rfc2119).
 
@@ -23,7 +24,7 @@ The primary purpose of the server is to validate and relay messages created
 by one client to all other relevant clients.
 
 Each message consists of a JSON map with AT MOST one specified key
-(usually 1 character long) which is used to identify the message type.
+(usually 1 lowercase character) which is used to identify the message type.
 Thus each message type may be identified by checking the presence of
 this specific key. This is referred to as the "identifier key".
 
@@ -61,7 +62,7 @@ is left up to the implementer. But the following general guidelines SHOULD be ma
 
 **Identifier Key**: `j`
 
-**Direction**: Client A -> Server -> Clients B,C...
+**Direction**: Client A -> Server -> Clients B,C,...
 
 When a user wishes to join a room the client sends the join message.
 
@@ -71,11 +72,19 @@ The payload MUST be a JSON array containing either:
   and the second being a string that MAY be used as a display name
   for the user.
 
+### Example
+```json
+{ "j": ["identifier"] }
+```
+```json
+{ "j": ["identifier", "display name"] }
+```
+
 ## Leave
 
 **Identifier Key**: `l`
 
-**Direction**: Client A -> Server -> Clients B,C...
+**Direction**: Client A -> Server -> Clients B,C,...
 
 When the user wishes to leave a room the client send the leave message.
 
@@ -86,16 +95,35 @@ What happens when a leave message is sent before the join message is
 left up to the implementer, but it is suggested that the error is either
 silent or results in the server sending an error message.
 
+### Example
+```json
+{ "l": "identifier" }
+```
+
 ## User Messages
 
 **Identifier Key**: `m`
 
-**Direction**: Client A -> Server -> Clients B,C...
+**Direction**: Client A -> Server -> Clients B,C,...
 
 When the user sends a text or image message.
 
 Payloads sent by users MUST adhere to the
 [Pic2Chat Message Format specification](https://github.com/rushsteve1/pic2chat/wiki/Message-Format).
+
+### Example
+```json
+{
+  "m": [
+    1601166503541,
+    "steven",
+    "ed076287532e86365e841e92bfc50d8c",
+    "Hello World!"
+  ]
+}
+```
+
+See the message format specification link above for more examples of user messages.
 
 ## Errors
 
@@ -106,3 +134,8 @@ Payloads sent by users MUST adhere to the
 The payload of an error message MUST be some kind of description of the
 error. Whether that be a text message or an error code is left to
 the implementer's discretion.
+
+### Example
+```json
+{ "e": "error message" }
+```
