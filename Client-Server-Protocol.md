@@ -16,7 +16,7 @@ The client and server MUST be connected via a socket connection of some variety,
 and it is RECOMMENDED that this connection be a
 [Websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
 connection adhering to [RFC-6455](https://tools.ietf.org/html/rfc6455)
-though other socket types MAY be used if desired, at the implementor's
+though other socket types MAY be used if desired, at the implementer's
 discretion.
 
 Each message consists of a JSON map with AT MOST one specified key
@@ -35,7 +35,7 @@ this provides largely the same function.
 
 **Identifier Key**: N/A
 
-**Direction**: Client -> Server with response
+**Direction**: Client A -> Server -> Client A
 
 Heartbeat messages contain no keys and no values, they are a bare JSON object `{}`.
 
@@ -48,7 +48,7 @@ message. Since all other forms of message count as a heartbeat, the server
 MUST respond to all messages with a heartbeat message.
 
 The exact timing of heartbeat messages and the associated timeouts and user warnings
-is left up to the implementor. But the following general guidelines SHOULD be maintained:
+is left up to the implementer. But the following general guidelines SHOULD be maintained:
 
 - A heartbeat should be attempted approximately every 10 seconds
 - The timeout before reporting an error should be no less than 30 seconds
@@ -58,7 +58,7 @@ is left up to the implementor. But the following general guidelines SHOULD be ma
 
 **Identifier Key**: `j`
 
-**Direction**: Client -> Server
+**Direction**: Client A -> Server -> Clients B,C...
 
 When a user wishes to join a room the client sends the join message.
 
@@ -72,7 +72,7 @@ The payload MUST be a JSON array containing either:
 
 **Identifier Key**: `l`
 
-**Direction**: Client -> Server
+**Direction**: Client A -> Server -> Clients B,C...
 
 When the user wishes to leave a room the client send the leave message.
 
@@ -87,7 +87,7 @@ silent or results in the server sending an error message.
 
 **Identifier Key**: `m`
 
-**Direction**: Client -> Server
+**Direction**: Client A -> Server -> Clients B,C...
 
 When the user sends a text or image message.
 
@@ -102,4 +102,4 @@ Payloads sent by users MUST adhere to the
 
 The payload of an error message MUST be some kind of description of the
 error. Whether that be a text message or an error code is left to
-the implementor's discretion.
+the implementer's discretion.
