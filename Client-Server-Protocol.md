@@ -19,6 +19,9 @@ connection adhering to [RFC-6455](https://tools.ietf.org/html/rfc6455)
 though other socket types MAY be used if desired, at the implementer's
 discretion.
 
+The primary purpose of the server is to validate and relay messages created
+by one client to all other relevant clients.
+
 Each message consists of a JSON map with AT MOST one specified key
 (usually 1 character long) which is used to identify the message type.
 Thus each message type may be identified by checking the presence of
