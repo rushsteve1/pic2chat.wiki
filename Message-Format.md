@@ -61,7 +61,7 @@ A sample message array without an image URI.
   1601166503541,
   "steven",
   "ed076287532e86365e841e92bfc50d8c",
-  "Hello World!",
+  "Hello World!"
 ]
 ```
 
@@ -73,6 +73,6 @@ A sample message array with an image URI and a GUID user identifier.
   "e551e1dc-a3d9-4d28-bf39-a828db6fd92d",
   "0295c4e204d972e88303308c60d83829",
   "Second sample message with an image",
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P+/HgAFhAJ/wlseKgAAAABJRU5ErkJggg==",
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P+/HgAFhAJ/wlseKgAAAABJRU5ErkJggg=="
 ]
 ```
