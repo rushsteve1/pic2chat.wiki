@@ -67,17 +67,19 @@ is left up to the implementer. But the following general guidelines SHOULD be ma
 When a user wishes to join a room the client sends the join message.
 
 The payload MUST be a JSON array containing either:
-- One string value that is a unique identifier for the user
-- Two string values, the first being a string unique identifier
-  and the second being a string that MAY be used as a display name
+- Two string values, the first being a string unique identifier for the room,
+  and the second being that is a unique identifier for the user.
+- Three string values, the first being a string unique identifier for the room,
+  the second being that is a unique identifier for the user,
+  and the third being an string that MAY be used as a display name
   for the user.
 
 ### Example
 ```json
-{ "j": ["identifier"] }
+{ "j": ["room identifier", "user identifier"] }
 ```
 ```json
-{ "j": ["identifier", "display name"] }
+{ "j": ["room identifier", "user identifier", "display name"] }
 ```
 
 ## Leave
@@ -88,7 +90,8 @@ The payload MUST be a JSON array containing either:
 
 When the user wishes to leave a room the client send the leave message.
 
-The payload MUST be a single string value that is the unique identifier
+The payload MUST be an array of two members of string values that
+contains the unique room identifier and the unique identifier
 of the user that was given in the join message.
 
 What happens when a leave message is sent before the join message is
@@ -97,7 +100,7 @@ silent or results in the server sending an error message.
 
 ### Example
 ```json
-{ "l": "identifier" }
+{ "l": ["room identifier", "user identifier"]}
 ```
 
 ## User Messages
