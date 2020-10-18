@@ -11,18 +11,31 @@ Keys in JSON maps MUST also be in quotes and follow the above recommendation.
 
 Terminology in this document adheres to [RFC 2119](https://tools.ietf.org/html/rfc2119).
 
-# Specification
+# Endpoints
 
-The client and server MUST be connected via a socket connection of some variety,
-and it is RECOMMENDED that this connection be a
+The primary purpose of the endpoint is to connect to the client
+and validate and relay messages created by one client to all other
+relevant clients.
+
+The endpoint MUST be a
 [Websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
-connection adhering to [RFC-6455](https://tools.ietf.org/html/rfc6455)
-though other socket types MAY be used if desired, at the implementer's
-discretion.
+connection adhering to [RFC-6455](https://tools.ietf.org/html/rfc6455).
+Endpoints MUST be available from the server under the path
+`/room/<identifier>` where where `identifier` refers to a specific chat
+room of some variety. The format and significance of these identifiers is
+left at the implementer's discretion.
 
-The primary purpose of the server is to validate and relay messages created
-by one client to all other relevant clients.
+Additional endpoints are ALLOWED but note that these are to be considered
+non-standard and may not be supported by all clients.
 
+Clients are to connect to an endpoint in order to send [messages](#protocol)
+and may connect and disconnect at any time. Clients may also connect to
+multiple endpoints simultaneously, and each endpoint MUST function
+independently of all other endpoints.
+
+# Protocol
+
+The protocol is defined as a series of *messages* sent to an [endpoint](#endpoints).
 Each message consists of a JSON map with AT MOST one specified key
 (usually 1 lowercase character) which is used to identify the message type.
 Thus each message type may be identified by checking the presence of
